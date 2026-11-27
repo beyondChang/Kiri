@@ -900,5 +900,12 @@
   "Deselect All": "Tout désélectionner",
   "Couldn't move these records to Trash. Try again.": "Impossible de déplacer ces entrées vers la corbeille. Réessayez.",
   "Resume Download": "Reprendre le téléchargement",
-  "Download interrupted. %@ saved.": "Téléchargement interrompu. %@ conservés."
+  "Download interrupted. %@ saved.": "Téléchargement interrompu. %@ conservés.",
+  "Details": "Détails",
+  "Created": "Créé",
+  "Size": "Taille",
+  "Source": "Source",
+  "Tags": "Étiquettes",
+  "Minimize": "Réduire",
+  "Maximize": "Agrandir"
 }

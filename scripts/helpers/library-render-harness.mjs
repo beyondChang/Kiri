@@ -208,6 +208,7 @@ export function createLibraryHarness(apiOverrides = {}, componentSource = null, 
     "../components/RecordMoreActions": { RecordMoreActions: "record-more" },
     "../components/KiriIcons": { KiriIcon: "icon" },
     "../components/EmptyTrashDialog": { EmptyTrashDialog: "empty-trash-dialog" },
+    "../components/WindowTitleBar": { WindowTitleBar: "window-title-bar" },
     "./LibraryTagDialog": { LibraryTagDialog: "library-tag-dialog" },
     get "./useLibraryTagDrag"() {
       const hook = { exports: {} };

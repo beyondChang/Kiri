@@ -900,5 +900,12 @@
   "Deselect All": "選択をすべて解除",
   "Couldn't move these records to Trash. Try again.": "記録をゴミ箱に移動できませんでした。もう一度お試しください。",
   "Resume Download": "ダウンロードを再開",
-  "Download interrupted. %@ saved.": "ダウンロード中断。%@ 保存済み。"
+  "Download interrupted. %@ saved.": "ダウンロード中断。%@ 保存済み。",
+  "Details": "詳細",
+  "Created": "作成日時",
+  "Size": "サイズ",
+  "Source": "ソース",
+  "Tags": "タグ",
+  "Minimize": "最小化",
+  "Maximize": "最大化"
 }

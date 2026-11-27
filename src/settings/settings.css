@@ -24,9 +24,9 @@
 .kiri-settings-dialog h2 { margin: 0; color: var(--kiri-label); }
 .kiri-settings-section__heading p { margin: 4px 0 0; color: var(--kiri-secondary-label); font-size: 12px; line-height: 1.5; }
 .kiri-settings-dialog p { margin: 5px 0 0; color: var(--kiri-secondary-label); font-size: 13px; line-height: 1.5; }
-.kiri-settings-group { overflow: hidden; border: 1px solid var(--kiri-surface-border); border-radius: 10px; background: var(--kiri-card); }
+.kiri-settings-group { overflow: hidden; border: 1px solid var(--kiri-hairline); border-radius: 10px; background: var(--kiri-card); box-shadow: 0 4px 14px rgba(0,0,0,.14); }
 .kiri-settings-group > .kiri-settings-card { border: 0; border-radius: 0; }
-.kiri-settings-group > .kiri-settings-card + .kiri-settings-card { border-top: 1px solid var(--kiri-surface-border); }
+.kiri-settings-group > .kiri-settings-card + .kiri-settings-card { border-top: 1px solid var(--kiri-hairline); }
 
 .kiri-settings-section {
   display: flex;
@@ -53,9 +53,9 @@
 
 .kiri-settings-card {
   background: var(--kiri-card);
-  border: 1px solid var(--kiri-surface-border);
+  border: 1px solid var(--kiri-hairline);
   border-radius: 10px;
-  box-shadow: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.14);
 }
 
 .kiri-language-row,
@@ -378,7 +378,7 @@
 
 .ocr-engine-delete:hover:not(:disabled) {
   color: var(--kiri-coral);
-  background: rgba(200, 62, 54, 0.1);
+  background: rgba(255, 69, 58, 0.12);
 }
 
 .ocr-privacy-note,
@@ -401,8 +401,8 @@
 
 .kiri-settings-alert--error,
 .kiri-settings-form-error {
-  border-color: rgba(200, 62, 54, 0.28);
-  background: rgba(200, 62, 54, 0.08);
+  border-color: rgba(255, 69, 58, 0.34);
+  background: rgba(255, 69, 58, 0.1);
   color: var(--kiri-coral);
 }
 
@@ -767,9 +767,9 @@
   font: 400 13px var(--kiri-font-ui);
   cursor: pointer;
 }
-.kiri-settings-tab[aria-selected="true"] { color: var(--kiri-label); border-bottom-color: var(--kiri-label); font-weight: 500; }
+.kiri-settings-tab[aria-selected="true"] { color: var(--kiri-label); border-bottom-color: var(--kiri-accent); font-weight: 590; }
 .kiri-settings-tab:hover { color: var(--kiri-label); }
-.kiri-settings .kiri-settings-tab:focus-visible { outline: 1.5px solid var(--kiri-secondary-label); outline-offset: -3px; }
+.kiri-settings .kiri-settings-tab:focus-visible { outline: 2px solid var(--kiri-accent); outline-offset: -3px; }
 .kiri-settings-tab-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 .kiri-settings-panel { min-width: 0; min-height: 0; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 18px 12px 24px 1px; scrollbar-gutter: stable; }
 .kiri-settings-panel > * { flex-shrink: 0; }
@@ -895,4 +895,55 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kiri-shortcut-field { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Dashboard-template styling layer for Settings.
+ * Plain CSS only: it targets the existing class names used by SettingsView,
+ * keeping every setting row, control and interaction state intact.
+ * ------------------------------------------------------------------------- */
+
+.kiri-settings-group,
+.kiri-settings-card,
+.kiri-settings-dialog {
+  background: linear-gradient(150deg, oklch(0.24 0.016 288 / 55%), oklch(0.18 0.012 285 / 72%));
+  border: 1px solid var(--tmpl-hairline);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 6%), 0 18px 44px -28px oklch(0 0 0 / 70%);
+}
+
+.kiri-settings-group > .kiri-settings-card {
+  background: transparent;
+  border: 0;
+}
+
+.kiri-settings-group > .kiri-settings-card + .kiri-settings-card {
+  border-top: 1px solid var(--tmpl-hairline);
+}
+
+.kiri-settings-dialog {
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.kiri-settings-section__heading h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kiri-settings-tab[aria-selected="true"] {
+  border-bottom-color: var(--tmpl-brand-soft);
+}
+
+.kiri-settings-switch[aria-checked="true"] {
+  border-color: var(--tmpl-brand);
+  background: var(--tmpl-brand);
+}
+
+.kiri-settings-switch[aria-checked="true"]:hover:not(:disabled) {
+  background: var(--tmpl-brand-soft);
+}
+
+.kiri-global-shortcut kbd,
+.kiri-shortcut-keys kbd {
+  font-variant-numeric: tabular-nums;
 }

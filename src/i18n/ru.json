@@ -900,5 +900,12 @@
   "Deselect All": "Снять выделение",
   "Couldn't move these records to Trash. Try again.": "Не удалось переместить эти записи в корзину. Повторите попытку.",
   "Resume Download": "Продолжить загрузку",
-  "Download interrupted. %@ saved.": "Загрузка прервана. Сохранено %@."
+  "Download interrupted. %@ saved.": "Загрузка прервана. Сохранено %@.",
+  "Details": "Сведения",
+  "Created": "Создано",
+  "Size": "Размер",
+  "Source": "Источник",
+  "Tags": "Теги",
+  "Minimize": "Свернуть",
+  "Maximize": "Развернуть"
 }

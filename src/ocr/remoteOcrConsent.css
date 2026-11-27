@@ -23,8 +23,8 @@
   padding: 2px 7px;
   margin-bottom: 5px;
   border-radius: var(--kiri-radius-badge);
-  background: rgba(200, 62, 54, 0.2);
-  color: #ffb0aa;
+  background: rgba(255, 77, 79, 0.22);
+  color: #ffd2cd;
   font: 700 9.5px var(--kiri-font-ui);
   letter-spacing: 0.025em;
 }
@@ -100,9 +100,9 @@
 
 .kiri-remote-consent__error {
   padding: 8px 10px;
-  border: 1px solid rgba(200, 62, 54, 0.38);
+  border: 1px solid rgba(255, 77, 79, 0.4);
   border-radius: 9px;
-  background: rgba(200, 62, 54, 0.16);
+  background: rgba(255, 77, 79, 0.18);
   color: #ffc1bc;
   font: 500 10.5px/1.4 var(--kiri-font-ui);
 }

@@ -900,5 +900,12 @@
   "Deselect All": "取消全選",
   "Couldn't move these records to Trash. Try again.": "無法將這些記錄移到回收站，請重試。",
   "Resume Download": "繼續下載",
-  "Download interrupted. %@ saved.": "下載中斷，已保留 %@。"
+  "Download interrupted. %@ saved.": "下載中斷，已保留 %@。",
+  "Details": "詳情",
+  "Created": "建立時間",
+  "Size": "尺寸",
+  "Source": "來源",
+  "Tags": "標籤",
+  "Minimize": "最小化",
+  "Maximize": "最大化"
 }

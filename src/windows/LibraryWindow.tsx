@@ -31,6 +31,7 @@ import { QrFavorites } from "../qr/QrResults";
 import { TextHistory, OcrDialog } from "../ocr/TextHistory";
 import brandIcon from "../../src-tauri/icons/128x128.png";
 import { EmptyTrashDialog } from "../components/EmptyTrashDialog";
+import { WindowTitleBar } from "../components/WindowTitleBar";
 import { KiriIcon, type IconName } from "../components/KiriIcons";
 import { kiriResourceUrl } from "../lib/kiri-resource-url.js";
 import {
@@ -678,10 +679,25 @@ export function LibraryWindow() {
 
   const gridStyle: React.CSSProperties = {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(206px, 1fr))",
-    gap: 16,
+    gridTemplateColumns: "repeat(auto-fill, minmax(178px, 1fr))",
+    gap: 12,
     alignContent: "start",
   };
+
+  const libraryStats = useMemo(() => {
+    const active = assets.filter((asset) => asset.trashedAt === null);
+    return {
+      total: active.length,
+      images: active.filter((asset) => asset.kind === "image").length,
+      videos: active.filter((asset) => asset.kind === "video").length,
+      favorites: active.filter((asset) => asset.isFavorite).length,
+    };
+  }, [assets]);
+
+  const detailAsset = useMemo(() => {
+    if (selectionIds.length !== 1) return null;
+    return assets.find((asset) => asset.id === selectionIds[0]) ?? null;
+  }, [assets, selectionIds]);
 
   // Filtering is case-insensitive, so present one chip per matching category.
   // Keep the selected chip visible while searching even if no result has it.
@@ -1119,6 +1135,7 @@ export function LibraryWindow() {
         tagDragProps.onPointerDownCapture(event);
       }}
     >
+      <WindowTitleBar />
       {mediaDrop&&<div className="library-media-drop">{t("Drop images or videos to import")}</div>}
       <aside className="library-sidebar">
         <div className="library-sidebar__brand">
@@ -1268,6 +1285,30 @@ export function LibraryWindow() {
 
       {destination === "captures" ? (
         <>
+      {showCaptureSearch && !showingTrash && (
+        <div className="library-stat-strip">
+          <div className="library-stat-card">
+            <span className="library-stat-card__label">{t("Library")}</span>
+            <strong>{libraryStats.total}</strong>
+            <span className="library-stat-card__hint">{fmt("%d captures", libraryStats.total)}</span>
+          </div>
+          <div className="library-stat-card">
+            <span className="library-stat-card__label">{t("Image")}</span>
+            <strong>{libraryStats.images}</strong>
+            <span className="library-stat-card__hint">{t("Images")}</span>
+          </div>
+          <div className="library-stat-card">
+            <span className="library-stat-card__label">{t("Video")}</span>
+            <strong>{libraryStats.videos}</strong>
+            <span className="library-stat-card__hint">{t("Videos")}</span>
+          </div>
+          <div className="library-stat-card library-stat-card--accent">
+            <span className="library-stat-card__label">{t("Favorite")}</span>
+            <strong>{libraryStats.favorites}</strong>
+            <span className="library-stat-card__hint">{t("Favorites")}</span>
+          </div>
+        </div>
+      )}
       {libraryUnavailable ? (
         <LibraryUnavailableState
           status={libraryStatus}
@@ -1279,6 +1320,7 @@ export function LibraryWindow() {
         <LibraryStatusState title={t("Moving Library…")} />
       ) : (
         <>
+      <div className="library-content-shell">
       {!showingTrash && pendingRecordingCount > 0 && (
         <div className="library-recovery-banner" role="status">
           <span>
@@ -1391,7 +1433,7 @@ export function LibraryWindow() {
             flex: 1,
             overflowY: "auto",
             overflowX: "hidden",
-            padding: "8px var(--kiri-space-page) 24px",
+            padding: "12px var(--kiri-space-page) 24px",
             position: "relative",
             touchAction: "none",
             cursor: band ? "crosshair" : undefined,
@@ -1515,6 +1557,32 @@ export function LibraryWindow() {
           ))}
         </div>
       )}
+      {detailAsset && (
+        <aside className="library-detail-panel" aria-label={t("Details")}>
+          <div className="library-detail-panel__heading">
+            {detailAsset.kind === "image" ? <KiriIcon name="photo.on.rectangle" size={16} /> : <KiriIcon name="play.rectangle" size={16} />}
+            <strong>{t("Details")}</strong>
+            <button type="button" className="kiri-icon-button" aria-label={t("Close")} title={t("Close")} onClick={clearSelection}>
+              <KiriIcon name="xmark" size={14} />
+            </button>
+          </div>
+          <div className="library-detail-panel__title">{detailAsset.title ?? detailAsset.filename}</div>
+          <div className="library-detail-panel__meta">
+            <span>{detailAsset.id.slice(0, 8).toUpperCase()}</span>
+            <span className="library-detail-panel__badge">{t(detailAsset.kind === "image" ? "Image" : detailAsset.kind === "video" ? "Video" : "GIF")}</span>
+          </div>
+          <dl className="library-detail-panel__list">
+            <div><dt>{t("Created")}</dt><dd>{new Date(detailAsset.createdAt * 1000).toLocaleString()}</dd></div>
+            <div><dt>{t("Size")}</dt><dd>{detailAsset.pixelWidth} × {detailAsset.pixelHeight}</dd></div>
+            <div><dt>{t("Source")}</dt><dd>{detailAsset.sourceApplication ?? "—"}</dd></div>
+            <div><dt>{t("Tags")}</dt><dd>{detailAsset.tags.length ? detailAsset.tags.join(", ") : "—"}</dd></div>
+          </dl>
+          {detailAsset.ocrText && (
+            <div className="library-detail-panel__note">{detailAsset.ocrText.slice(0, 160)}</div>
+          )}
+        </aside>
+      )}
+      </div>
         </>
       )}
         </>
@@ -2098,11 +2166,11 @@ function AssetCard(props: {
       style={{
         position: "relative",
         background: "var(--kiri-card)",
-        border: `1px solid ${selected ? "var(--kiri-accent-strong)" : highlighted ? "color-mix(in srgb, var(--kiri-label) 34%, var(--kiri-surface-border))" : "var(--kiri-surface-border)"}`,
-        borderRadius: 10,
+        border: `1px solid ${selected ? "var(--kiri-accent-strong)" : highlighted ? "color-mix(in srgb, var(--kiri-label) 24%, var(--kiri-surface-border))" : "var(--kiri-hairline)"}`,
+        borderRadius: 14,
         padding: 8,
         transform: "none",
-        boxShadow: selected ? "0 0 0 2px var(--kiri-accent-alpha-18)" : "none",
+        boxShadow: selected ? "0 0 0 3px var(--kiri-accent-alpha-18), 0 8px 22px rgba(0,0,0,.28)" : "0 4px 14px rgba(0,0,0,.16)",
         transition: "transform 0.18s ease-out, box-shadow 0.18s ease-out, border-color 0.18s ease-out",
       }}
     >
